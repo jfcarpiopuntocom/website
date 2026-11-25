@@ -307,47 +307,46 @@
  ]
 }</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Jost:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/assets/brand/jfc-approved-20261008.png"><link rel="preload" href="/assets/v2/oficina-andes.webp" as="image">
 <link rel="stylesheet" href="/assets/v2/tema.css">
 <style>
 /* portada: foto de oficina de fondo (invertida: la vista queda a la derecha), velo del color del tema a la izquierda */
-.hbg{position:relative;min-height:92svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 40px;background:var(--bg)}
+.hbg{position:relative;min-height:86svh;display:flex;align-items:center;overflow:hidden;padding:112px 0 48px;background:var(--bg)}
 .hbg .foto{position:absolute;inset:0;background:url(/assets/v2/oficina-andes.webp) center/cover;transform:scaleX(-1);animation:drift 30s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scaleX(-1) scale(1.06)}}
-.hbg:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 34%,color-mix(in srgb,var(--bg) 82%,transparent) 48%,color-mix(in srgb,var(--bg) 10%,transparent) 72%,transparent 100%),linear-gradient(0deg,var(--bg) 0,transparent 22%)}
+.hbg:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 36%,color-mix(in srgb,var(--bg) 80%,transparent) 54%,color-mix(in srgb,var(--bg) 12%,transparent) 78%,transparent 100%),linear-gradient(0deg,var(--bg) 0%,transparent 20%)}
 .hbg .wrap{position:relative;z-index:2;width:100%}
 .hbg .txt{max-width:600px}
 .hbg .mono{color:var(--mute)}
-.hbg h1{font-size:clamp(38px,4.4vw,64px);font-weight:800;margin:14px 0 16px}
+.hbg h1{font-size:clamp(38px,4.4vw,64px);font-weight:800;letter-spacing:-.02em;line-height:.96;margin:14px 0 16px}
 .hbg .lead{font-size:clamp(17px,1.3vw,19px);color:var(--soft);max-width:34em}
 .hbg .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.verbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:56px}
-.hl{text-decoration:none}
-.verbs a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;text-decoration:none;box-shadow:none;transition:transform .25s var(--ease)}
+.verbs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.verbs a{display:flex;flex-direction:column;gap:2px;padding:16px 18px;text-decoration:none;box-shadow:none;transition:transform .25s var(--ease)}
 .verbs a:hover{transform:translateY(-3px)}
 .verbs b{font:800 28px/1 'Barlow Condensed';text-transform:uppercase;color:var(--c)}
 .verbs span{font:600 15px Jost;color:var(--head)}
-.verbs em{font:700 10px 'Space Mono';font-style:normal;letter-spacing:.1em;color:var(--mute)}
-.figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
-.figures div{padding:22px;border-right:1px solid var(--line2);border-top:5px solid var(--c)}
+.verbs em{font:700 13px Jost,system-ui,sans-serif;font-style:normal;letter-spacing:.02em;color:var(--mute)}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.figures div{padding:24px 22px;border-right:1px solid var(--line2);border-top:3px solid var(--c)}
 .figures div:last-child{border-right:0}
 .figures b{display:block;font:800 clamp(28px,2.6vw,38px)/1 'Barlow Condensed';color:var(--head)}
 .figures div>span{font-size:14px;color:var(--mute)}
-.practice{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin-bottom:26px;overflow:hidden}
+.practice{display:grid;grid-template-columns:.92fr 1.08fr;align-items:stretch;margin-bottom:24px;overflow:hidden}
 .practice:nth-of-type(even) .ph{order:2}
 .practice .ph{min-height:380px}
-.practice .tx{padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:14px}
-.practice .verb{font:800 clamp(44px,5vw,70px)/.85 'Barlow Condensed';text-transform:uppercase;color:var(--c)}
+.practice .tx{padding:clamp(24px,3vw,42px);display:flex;flex-direction:column;gap:14px}
+.practice .verb{font:800 clamp(34px,3.8vw,50px)/.85 'Barlow Condensed';text-transform:uppercase;color:var(--c)}
 .practice .mono{color:var(--mute)}
-.practice h2{font-size:clamp(26px,2.4vw,36px)}
+.practice h2{font-size:clamp(24px,2.2vw,31px);line-height:1.08}
 .practice p{color:var(--soft)}
 .svc{display:grid;gap:10px;margin-top:4px}
-.svc a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:8px;background:var(--panel2);border-left:4px solid var(--c);text-decoration:none;transition:transform .25s var(--ease)}
+.svc a{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:6px;background:var(--bg);border:1px solid var(--line2);border-left:3px solid var(--c);text-decoration:none;transition:transform .25s var(--ease)}
 .svc a:hover{transform:translateX(5px)}
 .svc b{font-weight:600;color:var(--head);display:block}
 .svc small{color:var(--text);font-size:14.5px;font-weight:500}
-.svc em{font:700 12px 'Space Mono';font-style:normal;color:var(--c);white-space:nowrap}
+.svc em{font:700 13.5px Jost,system-ui,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--c);white-space:nowrap}
 .qs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 .qq{padding:18px;display:flex;flex-direction:column;gap:10px}
 .qq i{font:800 40px/.9 'Barlow Condensed';font-style:normal;color:var(--c)}
@@ -358,14 +357,14 @@
 .ins{overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
 .ins .ph{height:200px}
 .ins .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
-.ins .mono{color:var(--c);font-size:11px}
+.ins .mono{color:var(--c);font-size:13px}
 .ins b{font:700 22px/1.1 'Barlow Condensed';text-transform:uppercase;color:var(--head)}
 .ins span{color:var(--mute);font-size:14.5px}
 .lead-team{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:start}
-.lead-team img{width:220px;height:220px;border-radius:14px;object-fit:cover;border:1px solid var(--line);border-bottom:6px solid var(--coralbg)}
+.lead-team img{width:220px;height:220px;border-radius:10px;object-fit:cover;border:1px solid var(--line);border-bottom:4px solid var(--coralbg)}
 .lead-team p{color:var(--soft);margin-bottom:12px}
 .hitos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.hitos div{padding:14px}
+.hitos div{padding:14px;border-radius:8px}
 .hitos b{display:block;font:800 26px/1 'Barlow Condensed';color:var(--c)}
 .hitos span{font-size:14px;color:var(--mute)}
 .tests{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
@@ -379,6 +378,8 @@
 .office .mono{color:var(--c);display:block;margin-bottom:6px}
 .office b{color:var(--head)}
 .office p{color:var(--mute);margin:0}
+#videos h2{margin-bottom:20px}
+#videos iframe{width:100%;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)}
 /* franja navy con constelación WebGL + bloom (pmndrs postprocessing); sin WebGL queda el degradado */
 .red{background:#060E1D;color:#fff;overflow:hidden;isolation:isolate}
 .red:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(900px 500px at 20% 30%,rgba(37,95,184,.35),transparent 60%),radial-gradient(800px 500px at 85% 70%,rgba(158,21,48,.35),transparent 60%)}
@@ -431,7 +432,7 @@
   <div class="head rv"><div><span class="mono k">Areas of interest</span><h2>Economic and business ideas <span class="hl b">you can use.</span></h2></div><p>Each area addresses a different stage of your business. <strong>You can start with any of them</strong>; the next one usually follows naturally.</p></div>
 
   <article class="card c1 practice rv" id="p1"><figure class="ph"><img src="/assets/v2/px17150248.webp" alt="Management app on a tablet" loading="lazy"></figure><div class="tx"><span class="verb">Tools</span><span class="mono">01 · Software and dashboards</span><h2>Your sales, cash flow, and inventory on a single screen.</h2><p>Notebooks and spreadsheets hold data that <strong>no one reviews in time</strong>. Our apps log day-to-day operations and our viewers <strong>turn those numbers into signals</strong>.</p>
-    <div class="svc"><a href="https://jfcarpio.com/friendly123/"><span><b>friendly-123</b><small>Inventory, sales, customers and commissions · demo with PIN 456</small></span><em>$399 · 5 years</em></a><a href="https://jfcarpio.com/en/apps/"><span><b>amigable-123 y consultorio-123</b><small>In Spanish for Latin America · clinics in beta</small></span><em>View apps</em></a><a href="https://jfcarpio.com/en/business-viewers/"><span><b>Visor Gerencial y Visor Antiquiebra</b><small>Performance and risk signals between months 6 and 24</small></span><em>Free</em></a></div></div></article>
+    <div class="svc"><a href="https://jfcarpio.com/friendly123/"><span><b>friendly-123</b><small>Inventory, sales, customers and commissions · demo with PIN 456</small></span><em>$399 once or $20/mo</em></a><a href="https://jfcarpio.com/en/apps/"><span><b>amigable-123 y consultorio-123</b><small>In Spanish for Latin America · clinics in beta</small></span><em>View apps</em></a><a href="https://jfcarpio.com/en/business-viewers/"><span><b>Visor Gerencial y Visor Antiquiebra</b><small>Performance and risk signals between months 6 and 24</small></span><em>Free</em></a></div></div></article>
 
   <article class="card c2 practice rv" id="p2"><figure class="ph"><img src="/assets/v2/px3184291.webp" alt="Consulting with a team" loading="lazy"></figure><div class="tx"><span class="verb">Advisory</span><span class="mono">02 · Consulting and workshops</span><h2>A concrete decision, worked on with you in your business.</h2><p>You arrive with a question about customers, pricing, channels, or cash flow. Within 72 hours, you receive <strong>a report of recommendations and the next step defined</strong>. For teams, the workshops turn those ideas into criteria that everyone uses.</p>
     <div class="svc"><a href="https://jfcarpio.com/en/reports/"><span><b>Explore the advisory sessions</b><small>5 Express Advisory sessions · Customer experience, commercial strategy, digital, finance, and organic attraction</small></span><em>USD 100</em></a><a href="https://workshops.jfcarpio.com/"><span><b>2-hour corporate workshops</b><small>Money and family finances · Appreciation of private enterprise</small></span><em>Quote</em></a><a href="https://jfcarpio.com/en/launch-review/"><span><b>Launch review</b><small>For products and SaaS before publishing</small></span><em>Per project</em></a></div></div></article>
@@ -493,8 +494,8 @@
 <section id="videos"><div class="wrap">
   <h2>Meet JFCarpio.com</h2><p>Videos in Spanish</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
-    <iframe title="JFCarpio.com introduction in Spanish, 90 seconds" src="https://www.youtube-nocookie.com/embed/7GKJ3UxG0NE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>
-    <iframe title="Short JFCarpio.com introduction in Spanish, 15 seconds" src="https://www.youtube-nocookie.com/embed/JBbBYEDwLII" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>
+    <iframe title="JFCarpio.com introduction in Spanish, 90 seconds" src="https://www.youtube-nocookie.com/embed/7GKJ3UxG0NE" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    <iframe title="Short JFCarpio.com introduction in Spanish, 15 seconds" src="https://www.youtube-nocookie.com/embed/JBbBYEDwLII" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
   </div>
 </div></section>
 
