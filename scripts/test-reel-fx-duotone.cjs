@@ -1,18 +1,22 @@
 'use strict';
+// The retired 20-scene reel used a two-tone shader. The approved V2 instead
+// uses a navy constellation with the shared light/dark theme and five nodes.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-for(const page of ['index.html','es/index.html']){
- const h=fs.readFileSync(page,'utf8');
- assert(h.includes('#define FX_ORANGE vec3(1.,.53,.015)'));
- assert(h.includes('#define FX_BLUE vec3(.055,.20,.42)'));
- const m=h.match(/const SCN=\{([\s\S]*?)\n\};\n\/\* Motion design:/);assert(m,page+': scenes');
- const parts=[...m[1].matchAll(/\b([a-z]+):\`([\s\S]*?)\`(?=,|$)/gm)];assert.equal(parts.length,20,page+': scene count');
- for(const [,name,shader] of parts){
-  if(['shelves','apps'].includes(name)){assert(!/\bFX_(ORANGE|BLUE)\b/.test(shader),page+': stock statuses modified');}
-  else{
-   assert(/\bFX_(BLUE|ORANGE)\b/.test(shader),page+': '+name+' no duotone');
-   assert(!/\b(BLUE|CYAN|MINT|CORAL|GOLD|CRIM)\b/.test(shader),page+': '+name+' retains old color');
-  }
- }
- assert(h.includes('mark.hl-blue')&&h.includes('const BLEND_NORMAL={apps:1}'));
- console.log('PASS WebGL two-tone FX, untouched app status palette:',page);
+const css=fs.readFileSync('assets/v2/tema.css','utf8');
+for(const [token,value] of [['coralbg','#E86040'],['blue','#255FB8'],['link','#7FB0FF'],['mint','#28ECAA'],['amber','#F2738F'],['bg','#060E1D']]){
+  assert(css.includes('--'+token+':'+value),token+' approved current color');
 }
+for(const page of ['index.html','en/index.html']){
+ const h=fs.readFileSync(page,'utf8');
+ const canvases=[...h.matchAll(/<canvas\b[^>]*>/g)];
+ assert.equal(canvases.length,1,page+': decoration must be isolated');
+ assert(canvases[0][0].includes('id="red"')&&canvases[0][0].includes('aria-hidden="true"'));
+ assert(h.includes('id="preguntas"><canvas id="red"'),page+': canvas belongs only to questions');
+ assert(h.includes('new THREE.Color(0x060E1D)'));
+ const palette=h.match(/const COL = \[([^\]]+)\]/)?.[1];
+ assert(palette,page+': node palette missing');
+ assert.deepEqual(palette.split(',').map(x=>x.trim()),['0xE86040','0x7FB0FF','0x28ECAA','0xF2738F','0xE86040']);
+ assert(!h.includes('const SCN='),page+': obsolete per-slide shaders must not return');
+ assert(h.includes('href="https://jfcarpio.com/friendly123/"'));
+}
+console.log('PASS current decorative palette and isolated canvas; no application status styling touched');
