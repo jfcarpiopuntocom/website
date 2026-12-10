@@ -26,6 +26,8 @@ on:
       - 'scripts/test-ai-seo-inventory.py'
       - 'sitemap.xml'
       - 'index.html'
+      - 'en/index.html'
+      - 'assets/v2/**'
       - 'historia-de-dos-negocios/**/*.html'
       - 'en/tale-of-two-businesses/**/*.html'
       - 'apps/index.html'
@@ -46,6 +48,7 @@ on:
       - 'scripts/test-brand-offer.cjs'
       - 'scripts/test-narrative.cjs'
       - 'scripts/test-reel-fx-state.cjs'
+      - 'scripts/test-reel-fx-duotone.cjs'
       - 'scripts/test-brave-webgl.cjs'
       - 'scripts/build-slide-pages.py'
       - 'scripts/test-landing-seo.py'
@@ -82,6 +85,8 @@ on:
       - 'scripts/test-ai-seo-inventory.py'
       - 'sitemap.xml'
       - 'index.html'
+      - 'en/index.html'
+      - 'assets/v2/**'
       - 'historia-de-dos-negocios/**/*.html'
       - 'en/tale-of-two-businesses/**/*.html'
       - 'apps/index.html'
@@ -97,6 +102,7 @@ on:
       - 'scripts/test-brand-offer.cjs'
       - 'scripts/test-narrative.cjs'
       - 'scripts/test-reel-fx-state.cjs'
+      - 'scripts/test-reel-fx-duotone.cjs'
       - 'scripts/test-brave-webgl.cjs'
       - 'scripts/build-slide-pages.py'
       - 'scripts/build-og.cjs'
@@ -120,7 +126,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     env:
-      FILES: "pacific-basin/index.html reportes/index.html en/reports/index.html index.html las7formas/index.html visorantiquiebra/index.html visorgerencial/index.html publicaciones/index.html working-paper-hidden-cost.html market-intelligence-latam/index.html juan-fernando-carpio/index.html friendly123/index.html talleres/index.html revision-de-lanzamiento/index.html en/launch-review/index.html"
+      FILES: "pacific-basin/index.html reportes/index.html en/reports/index.html index.html en/index.html las7formas/index.html visorantiquiebra/index.html visorgerencial/index.html publicaciones/index.html working-paper-hidden-cost.html market-intelligence-latam/index.html juan-fernando-carpio/index.html friendly123/index.html talleres/index.html revision-de-lanzamiento/index.html en/launch-review/index.html"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -131,42 +137,55 @@ jobs:
           python-version: '3.x'
 
       - name: Worker JavaScript parses
+        if: ${{ !cancelled() }}
         run: node --check worker.js
 
       - name: Narrative regression guard
+        if: ${{ !cancelled() }}
         run: node scripts/test-narrative.cjs
 
       - name: WebGL loss and recovery regression (no GPU dependency)
+        if: ${{ !cancelled() }}
         run: node scripts/test-reel-fx-state.cjs
 
       - name: Orange and deep blue decorative WebGL regression
+        if: ${{ !cancelled() }}
         run: node scripts/test-reel-fx-duotone.cjs
 
       - name: Brand and launch-service regression guard
+        if: ${{ !cancelled() }}
         run: node scripts/test-brand-offer.cjs
 
       - name: Dinero FAQ WCAG AA focused contrast guard
+        if: ${{ !cancelled() }}
         run: node scripts/test-dinero-faq-contrast.cjs
 
       - name: Express Advisory offer (original source, EN/ES, legacy report)
+        if: ${{ !cancelled() }}
         run: node scripts/test-asesorias-express.cjs
 
       - name: International discovery and focused-report contract
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-global-discovery.py
 
       - name: AI SEO cash-flow answers and canonical discovery
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-ai-seo-cash-articles.py
 
       - name: AI SEO bilingual margin article and economic formulas
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-ai-seo-margins.py
 
       - name: AI SEO inventory and suppliers focused article math
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-ai-seo-inventory.py
 
       - name: Compact landings ES/EN regression (12 pages only)
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-conversion-interiors.py
 
       - name: DOCTYPE count = 1 (browser-save catastrophe detector)
+        if: ${{ !cancelled() }}
         run: |
           set -e
           fail=0
@@ -183,6 +202,7 @@ jobs:
           [ "$fail" -eq 0 ]
 
       - name: No URL-encoded directory paths (browser-save signature)
+        if: ${{ !cancelled() }}
         run: |
           set -e
           fail=0
@@ -197,6 +217,7 @@ jobs:
           [ "$fail" -eq 0 ]
 
       - name: No chrome-extension references (browser-save signature)
+        if: ${{ !cancelled() }}
         run: |
           set -e
           fail=0
@@ -211,6 +232,7 @@ jobs:
           [ "$fail" -eq 0 ]
 
       - name: Canonical present on SEO-maintained pages
+        if: ${{ !cancelled() }}
         run: |
           set -e
           SEO_FILES="publicaciones/index.html working-paper-hidden-cost.html market-intelligence-latam/index.html juan-fernando-carpio/index.html visorgerencial/index.html visorantiquiebra/index.html friendly123/index.html talleres/index.html"
@@ -219,6 +241,7 @@ jobs:
           done
 
       - name: No legacy www/http internal links on publications
+        if: ${{ !cancelled() }}
         run: |
           set -e
           if grep -qi 'http://www.jfcarpio.com/' publicaciones/index.html; then
@@ -227,6 +250,7 @@ jobs:
           fi
 
       - name: Sitemap parses as XML
+        if: ${{ !cancelled() }}
         run: |
           python3 - <<'PYEOF'
           import xml.etree.ElementTree as ET
@@ -235,6 +259,7 @@ jobs:
           PYEOF
 
       - name: JSON-LD blocks parse as valid JSON
+        if: ${{ !cancelled() }}
         run: |
           set -e
           for f in $FILES; do
@@ -267,16 +292,20 @@ jobs:
           done
 
       - name: Dedicated landing routing and Friendly priority
+        if: ${{ !cancelled() }}
         run: |
           node scripts/test-landing-routing.cjs
           node scripts/test-pbiu-fx.mjs
           node scripts/test-offer-separation.cjs
 
       - name: Native video byte ranges
+        if: ${{ !cancelled() }}
         run: node scripts/test-media-ranges.mjs
 
       - name: Section landings and consent-safe brief
+        if: ${{ !cancelled() }}
         run: node scripts/test-section-conversion.cjs
 
       - name: Landing SEO and schema parity
+        if: ${{ !cancelled() }}
         run: python3 scripts/test-landing-seo.py
