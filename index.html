@@ -541,6 +541,7 @@
 <script src="/assets/v2/rock.js" defer></script>
 <script type="importmap">{"imports":{"three":"/assets/v2/vendor/three.module.min.js","postprocessing":"/assets/v2/vendor/postprocessing.js"}}</script>
 <script type="module">
+import { constellationLifecycle } from "/assets/v2/constellation-lifecycle.js";
 // Constelación de la sección «Cinco preguntas»: 5 nodos (uno por pregunta) + partículas conectadas, con bloom de pmndrs postprocessing.
 const cv = document.getElementById('red');
 const reducido = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -575,11 +576,12 @@ if (cv && !reducido) {
     const anchor = () => { const sb = sec.getBoundingClientRect(); cards.forEach((c, i) => { if (!main[i]) return; const b = c.getBoundingClientRect(); const v = new THREE.Vector3(((b.left + b.width / 2 - sb.left) / sb.width) * 2 - 1, -((b.top - 46 - sb.top) / sb.height) * 2 + 1, .5).unproject(cam).sub(cam.position).normalize(); main[i].position.copy(cam.position).add(v.multiplyScalar(-cam.position.z / v.z)); main[i].userData.base = main[i].position.clone(); }); };
     const size = () => { const w = sec.clientWidth, h = sec.clientHeight; r.setSize(w, h, false); comp.setSize(w, h); cam.aspect = w / h; cam.position.set(0, 0, 15); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); anchor(); };
     new ResizeObserver(size).observe(sec); size();
-    let mx = 0, my = 0, vis = false, t = 0;
+    let mx = 0, my = 0, t = 0;
     sec.addEventListener('pointermove', e => { const b = sec.getBoundingClientRect(); mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5; });
-    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(loop); }, { threshold: 0 }).observe(sec);
+    const lifecycle = constellationLifecycle({ canvas: cv, render: loop, raf: requestAnimationFrame.bind(window), cancel: cancelAnimationFrame.bind(window), document, warn: e => console.warn("Constelación desactivada:", e.message) });
+    new IntersectionObserver(([e]) => lifecycle.setVisible(e.isIntersecting), { threshold: 0 }).observe(sec);
     function loop() {
-      if (!vis) return; t += .016;
+      t += .016;
       for (let i = 0; i < N; i++) { pos[i*3] += vel[i][0]; pos[i*3+1] += vel[i][1]; if (Math.abs(pos[i*3]) > 13) vel[i][0] *= -1; if (Math.abs(pos[i*3+1]) > 5.5) vel[i][1] *= -1; }
       pg.attributes.position.needsUpdate = true;
       let k = 0; const all = [...Array(N).keys()].map(i => [pos[i*3], pos[i*3+1], pos[i*3+2]]).concat(main.map(m => [m.position.x, m.position.y, m.position.z]));
@@ -589,7 +591,7 @@ if (cv && !reducido) {
       lg.setDrawRange(0, k * 2); lg.attributes.position.needsUpdate = true;
       main.forEach((m, i) => m.scale.setScalar(1.15 + Math.sin(t * 1.6 + i) * .2));
       cam.position.x += (mx * 2.2 - cam.position.x) * .04; cam.position.y += (-my * 1.4 - cam.position.y) * .04; cam.lookAt(0, 0, 0);
-      comp.render(); requestAnimationFrame(loop);
+      comp.render();
     }
     cv.classList.add('on');
   } catch (e) { cv.remove(); console.warn('Constelación desactivada:', e.message); }
