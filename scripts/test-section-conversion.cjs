@@ -16,7 +16,7 @@ for(const [section,lang,path] of pages){
  }
 }
 for(const p of ['revision-de-lanzamiento/index.html','en/launch-review/index.html']){
- const html=fs.readFileSync(p,'utf8');assert.match(html,/conversion-process/);assert.match(html,/conversion-limits/);
+ const html=fs.readFileSync(p,'utf8');assert.match(html,/<section[^>]*id="proceso"/);assert.match(html,/<section[^>]*id="limites"/);assert(/no una certificación|not a certification/.test(html));
 }
 let listener,redirect,valid=false;
 const button={disabled:true};
