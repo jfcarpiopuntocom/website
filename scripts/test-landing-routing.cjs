@@ -28,6 +28,16 @@ const ROOT=path.join(__dirname,'..');
  }
  assert.equal(await m.marketingResponse(new Request('https://friendly123.com/index.html'),env),null);
  assert.equal(await m.marketingResponse(new Request('https://jfcarpio.com/friendly123/'),env),null);
- const home=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').replace(/<!--[\s\S]*?-->/g,'');const ids=[...home.matchAll(/<section class="slide[^\"]*" id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(ids.slice(1,4),['visores','apps','reportes']);assert(home.includes('class="ap flagship"'));assert(!home.includes('up to 50–65%'));assert(home.includes('preload="none"'));assert(!/<video[^>]*autoplay/.test(home));
+ for(const file of ['index.html','en/index.html']){
+  const home=fs.readFileSync(path.join(ROOT,file),'utf8').replace(/<!--[\s\S]*?-->/g,'');
+  const first=home.match(/<article\b[^>]*id="p1"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert(first,file+': tools area');
+  const links=[...first.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links[0],'https://jfcarpio.com/friendly123/',file+': Friendly remains first');
+  assert(!home.includes('up to 50–65%'));
+  assert(!/<video[^>]*autoplay/.test(home));
+  const videos=home.match(/<section id="videos"[\s\S]*?<\/section>/)?.[0]||'';
+  assert.equal((videos.match(/<iframe\b[^>]*loading="lazy"/g)||[]).length,2,file+': both approved videos lazy-loaded');
+ }
  console.log(`Landing routing: OK — ${routes.length} hosts, ${pages} locale pages, schema, redirects, isolation and Friendly priority.`);
 })().catch(e=>{console.error(e);process.exit(1)});
