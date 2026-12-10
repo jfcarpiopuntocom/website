@@ -4,7 +4,7 @@
 
 Contact: staff@jfcarpio.com · WhatsApp +593 99 990 5080 · General Torres #14, Cuenca, Ecuador
 
-English home: https://jfcarpio.com/ · Spanish home: https://jfcarpio.com/es/
+English home: https://jfcarpio.com/en/ · Spanish home: https://jfcarpio.com/
 
 ## Core services
 
@@ -47,6 +47,7 @@ Discovery note: this voluntary directory complements crawlable HTML and the XML 
 - [Dos tipos de creadores de negocios](https://jfcarpio.com/historia-de-dos-negocios/): HAY DOS TIPOS DE CREADORES DE NEGOCIOS. Cinco contrastes para ver antes, decidir con claridad y dirigir mejor con herramientas, talleres y reportes.
 - [Revisión antes del lanzamiento](https://launch-review.jfcarpio.com/es/): servicio pagado para productos y SaaS hechos con vibecoding.
 - [Talleres corporativos de cambio rápido](https://workshops.jfcarpio.com/es/)
+- [Pacific Basin Intelligence Unit en español](https://pacific-basin.jfcarpio.com/es/): inteligencia de inversión sobre Chile, Ecuador, Perú y Colombia.
 - [Publicaciones](https://jfcarpio.com/publicaciones/)
 - [Las 7 formas de destruir tus finanzas personales y familiares](https://dinero.jfcarpio.com/)
 - [Visor Antiquiebra · 6–24M](https://jfcarpio.com/visorantiquiebra/): atravesar el Valle de la Muerte (meses 6 a 24), 45 minutos al mes.
