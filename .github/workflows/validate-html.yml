@@ -46,6 +46,9 @@ on:
       - 'scripts/report_offer.py'
       - 'scripts/homologate-interiors.py'
       - 'scripts/test-brand-offer.cjs'
+      - 'scripts/test-*.cjs'
+      - 'scripts/test-*.py'
+      - 'scripts/test-*.mjs'
       - 'scripts/test-narrative.cjs'
       - 'scripts/test-reel-fx-state.cjs'
       - 'scripts/test-reel-fx-duotone.cjs'
@@ -100,6 +103,9 @@ on:
       - 'feed.xml'
       - 'scripts/**/*.py'
       - 'scripts/test-brand-offer.cjs'
+      - 'scripts/test-*.cjs'
+      - 'scripts/test-*.py'
+      - 'scripts/test-*.mjs'
       - 'scripts/test-narrative.cjs'
       - 'scripts/test-reel-fx-state.cjs'
       - 'scripts/test-reel-fx-duotone.cjs'
@@ -144,11 +150,11 @@ jobs:
         if: ${{ !cancelled() }}
         run: node scripts/test-narrative.cjs
 
-      - name: WebGL loss and recovery regression (no GPU dependency)
+      - name: Constellation lifecycle regression (no GPU dependency)
         if: ${{ !cancelled() }}
         run: node scripts/test-reel-fx-state.cjs
 
-      - name: Orange and deep blue decorative WebGL regression
+      - name: Current decorative constellation and theme regression
         if: ${{ !cancelled() }}
         run: node scripts/test-reel-fx-duotone.cjs
 
@@ -293,10 +299,15 @@ jobs:
 
       - name: Dedicated landing routing and Friendly priority
         if: ${{ !cancelled() }}
-        run: |
-          node scripts/test-landing-routing.cjs
-          node scripts/test-pbiu-fx.mjs
-          node scripts/test-offer-separation.cjs
+        run: node scripts/test-landing-routing.cjs
+
+      - name: PBIU FX service
+        if: ${{ !cancelled() }}
+        run: node scripts/test-pbiu-fx.mjs
+
+      - name: Offer separation, pricing and evidence
+        if: ${{ !cancelled() }}
+        run: node scripts/test-offer-separation.cjs
 
       - name: Native video byte ranges
         if: ${{ !cancelled() }}
