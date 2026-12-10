@@ -34,6 +34,22 @@ for slug, kind in FAMILIES.items():
  path = ROOT / slug / "index.html"
  html = path.read_text(encoding="utf8")
  p = CheckHTML();p.feed(html)
+ # The reports pair now uses the shared V2 visual system; the other ten
+ # pages retain the original generated editorial layouts and checks.
+ if kind=="reports":
+  assert p.h1 == p.main == 1, f"{slug}: H1 or main count"
+  assert 'href="/assets/v2/tema.css"' in html
+  hero=html.split('<header class="hlight"',1)[1].split('</header>',1)[0]
+  assert '<h1>' in hero and 'class="hph"' in hero and 'class="cta"' in hero
+  assert all('alt="' in tag for tag in re.findall(r'<img\b[^>]*>',html)), f"{slug}: image alternative text"
+  assert 'Fotos: Pexels' in html or 'Photos: Pexels' in html
+  assert 'jfc-approved-20261008.png' in html
+  assert html.index('<section id="asesorias"') < html.index('<section id="microreporte"')
+  assert 'data-n="72"' in html and 'USD 100' in html and 'data-n="10"' in html
+  assert '#report-example' in html and 'id="report-example"' in html
+  assert all(h and not h.startswith("javascript:") for h in p.links)
+  print("OK",slug,kind,"V2 hero, scope, example and accessibility")
+  continue
  assert p.h1 == p.main == 1, f"{slug}: H1 or main count"
  assert p.photo == 1, f"{slug}: retained contextual Commons photo count"
  assert html.count('>Ph: Wikimedia Commons</a>') == p.photo, f"{slug}: credits lost"
@@ -45,17 +61,9 @@ for slug, kind in FAMILIES.items():
  assert all(url.startswith("https://upload.wikimedia.org/") for url in re.findall(r'<figure class="commons-editorial-photo"><img src="([^"]+)"',html)), f"{slug}: image URL not absolute"
  assert all(h and not h.startswith("javascript:") for h in p.links), f"{slug}: unsafe href"
  assert p.cta >= 1, f"{slug}: CTA missing"
- if kind=="reports":
-  assert 'class="report-hero-copy"' in html, f"{slug}: report hero"
-  assert "15ch" not in html, f"{slug}: legacy narrow hero markup"
-  assert html.count('class="report-product-visual"')==1, f"{slug}: report sample missing"
-  assert "https://jfcarpio.com/assets/report-sample-" in html, f"{slug}: sample image absolute URL"
-  assert "72" in html and "USD 100" in html and ("10 minutos" in html or "10-minute" in html), f"{slug}: offer contract"
-  assert '#report-example' in html and '<details id="report-example"' in html, f"{slug}: sample"
- else:
-  assert p.hero==1, f"{slug}: compact hero missing"
-  fragment = html.split('<section class="conversion-hero">',1)[1].split('</section>',1)[0]
-  assert '<h1>' in fragment and 'class="commons-editorial-photo"' in fragment and 'class="cta"' in fragment, f"{slug}: value, visual or CTA absent from hero"
+ assert p.hero==1, f"{slug}: compact hero missing"
+ fragment = html.split('<section class="conversion-hero">',1)[1].split('</section>',1)[0]
+ assert '<h1>' in fragment and 'class="commons-editorial-photo"' in fragment and 'class="cta"' in fragment, f"{slug}: value, visual or CTA absent from hero"
  if kind=="contact":
   assert p.forms==1 and 'data-contact-brief' in html, f"{slug}: intake form altered"
  print("OK",slug,kind,p.photo,"photo(s)",p.cta,"CTA(s)")
