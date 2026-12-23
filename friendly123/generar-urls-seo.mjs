@@ -41,8 +41,8 @@ function uno(re, que) { const m = src.match(re); if (!m) throw new Error("no enc
 const esJson = new Function("return (" + uno(/\n\s*es:(\{"payNext"[^\n]*\})\s*,?\n/, "copy.es")[1] + ")")();
 const tituloES = uno(/document\.title=language==="es"\?"([^"]+)"/, "titulo ES")[1];
 // Version corta SOLO para buscadores (<=60 / <=155 caracteres); la pagina sigue mostrando la larga.
-const TITULO_ES_SEO = "POS de consignación para tiendas: $399 por 5 años | friendly-123";
-const DESC_ES_SEO = "Inventario, ventas y comisiones de consignación en un cuaderno compartido. Funciona sin internet. Pago único, sin mensualidad. Pruébalo 30 días.";
+const TITULO_ES_SEO = "Cuaderno digital compartido para tu negocio | friendly-123";
+const DESC_ES_SEO = "Anota cada venta una sola vez. Tu equipo puede consultar inventario, ventas y comisiones en un cuaderno digital compartido sin volver a copiar todo a Excel.";
 const descES = uno(/content=language==="es"\?"([^"]+)"/, "description ES")[1];
 const tituloEN = uno(/<title>([^<]+)<\/title>/, "titulo EN")[1];
 const descEN = uno(/<meta name="description" content="([^"]+)">/, "description EN")[1];
